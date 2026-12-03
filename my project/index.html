@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCENE 01 | Your Digital Day</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-logo">TOO MUCH INFORMATION!</p>
+  <div class="scene-indicator">
+  <span id="scene-number">SCENE 01 / 05</span>
+  <span class="menu-mark" aria-hidden="true"></span>
+</div>
+  </header>
+  <main class="digital-day-section" id="scene-01" data-state="initial">
+    <div class="scene-layout">
+      <div class="question-panel">
+        <section class="intro" aria-labelledby="scene-title">
+          <p class="eyebrow">01 / YOUR DIGITAL DAY</p>
+          <h1 id="scene-title">오늘 스마트폰을<br>얼마나 사용했나요?</h1>
+          <p class="intro-description">우리는 하루 중 얼마나 많은 시간을 화면과 함께 보낼까요?</p>
+        </section>
+        <form class="usage-form" id="usage-form">
+          <fieldset class="age-selector">
+            <legend>STEP 01. 연령대를 선택해주세요.</legend>
+            <div class="age-options">
+              <label class="age-option"><input type="radio" name="age" value="10" data-age="10"><span>10대</span></label>
+              <label class="age-option"><input type="radio" name="age" value="20" data-age="20"><span>20대</span></label>
+              <label class="age-option"><input type="radio" name="age" value="30" data-age="30"><span>30대</span></label>
+              <label class="age-option"><input type="radio" name="age" value="40" data-age="40"><span>40대</span></label>
+              <label class="age-option"><input type="radio" name="age" value="50-plus" data-age="50-plus"><span>50대+</span></label>
+            </div>
+          </fieldset>
+          <div class="time-selector">
+            <label for="usage-time">STEP 02. 하루 스마트폰 사용시간은?</label>
+            <div class="select-wrap">
+              <select id="usage-time" name="usageTime">
+                <option value="" disabled selected>사용시간을 선택해주세요</option>
+                <!-- 임시 시간 구간: 실제 기획에 맞게 수정하세요. -->
+                <option value="under-1">1시간 미만</option>
+                <option value="1-2">1~2시간</option>
+                <option value="2-3">2~3시간</option>
+                <option value="3-4">3~4시간</option>
+                <option value="4-5">4~5시간</option>
+                <option value="5-plus">5시간 이상</option>
+              </select>
+            </div>
+          </div>
+          <!-- JavaScript 연결 전에는 결과 버튼을 비활성 상태로 유지합니다. -->
+          <button class="result-button" id="result-button" type="button" disabled><span>결과 확인하기</span><span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+      <aside class="feedback-panel" id="feedback-panel" aria-labelledby="feedback-title" aria-live="polite">
+        <p class="panel-label">YOUR DIGITAL DAY</p>
+        <div class="panel-value" id="feedback-value">?</div>
+        <section class="result-card" id="result-card" hidden
+         aria-labelledby="result-card-title">
+  <h3 id="result-card-title"></h3>
+
+  <p class="result-stat-label">
+    하루 4시간 이상 사용하는 사람의 비율 · 가상 데이터
+  </p>
+
+  <p class="result-rate" id="result-rate"></p>
+
+  <div class="result-bar" id="result-bar"
+       role="meter"
+       aria-label="하루 4시간 이상 사용하는 사람의 비율"
+       aria-valuemin="0"
+       aria-valuemax="100">
+    <span id="result-bar-fill"></span>
+  </div>
+
+  <p class="result-average" id="result-average"></p>
+</section>
+        <h2 id="feedback-title">당신의 하루는?</h2>
+        <p class="panel-description" id="feedback-description">연령대와 사용시간을 선택하면 관련 통계를 확인할 수 있어요.</p>
+        <p class="panel-status" id="feedback-status">WAITING FOR INPUT...</p>
+      </aside>
+    </div>
+    <div class="scene-progress" role="progressbar" aria-label="전체 장면 진행" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+  </main>
+
+  <!-- SCENE 02: 처음에는 숨김 -->
+  <section
+    id="scene-02"
+    class="incoming-section"
+    data-state="initial"
+    aria-labelledby="scene-02-title"
+    hidden
+  >
+<button
+  type="button"
+  class="scene02-back-button"
+  id="scene02-back-button"
+>
+  <span aria-hidden="true">←</span>
+  이전
+</button>
+  <div class="scene02-intro">
+      <p class="scene02-eyebrow">
+        02 / INCOMING INFORMATION
+      </p>
+
+      <h1 id="scene-02-title" tabindex="-1">
+        계속해서 들어오는 정보
+      </h1>
+
+      <p class="scene02-description">
+        하나의 일에 집중하려는 순간에도 새로운 정보는 계속 도착합니다.
+      </p>
+    </div>
+
+    <div class="scene02-layout">
+      <!-- 왼쪽: 읽기 패널 -->
+      <article
+        class="scene02-reading"
+        aria-labelledby="scene02-reading-title"
+      >
+        <div class="scene02-reading-header">
+          <span>READING</span>
+          <span class="scene02-focus-mode">FOCUS MODE</span>
+        </div>
+<!-- STATE 02: 5초 후 표시되는 알림 -->
+<div
+  class="scene02-notification"
+  id="scene02-notification"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+  hidden
+>
+  <p class="scene02-notification-title">
+    새로운 메시지가 도착했습니다!
+  </p>
+
+  <p class="scene02-notification-description">
+    지금 확인하시겠어요?
+  </p>
+
+<button
+  type="button"
+  class="scene02-notification-button"
+  id="scene02-message-button"
+  >
+    <span>메시지 확인하기</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+</div>
+<!-- STATE 03: 메시지 창 -->
+<section
+  class="scene02-message"
+  id="scene02-message"
+  aria-labelledby="scene02-message-heading"
+  hidden
+>
+  <div class="scene02-message-top">
+    <span class="scene02-chat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M18.5 11.5a6.5 6.5 0 0 1-6.5 6.5H6l-3 2v-6a6.5 6.5 0 1 1 15.5-2.5Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+          transform="translate(2 -1) scale(.85)"
+        />
+      </svg>
+    </span>
+
+    <h3 id="scene02-message-heading" tabindex="-1">
+      NEW MESSAGE!
+    </h3>
+  </div>
+
+  <div class="scene02-message-body">
+    <div class="scene02-message-row">
+      <span class="scene02-message-avatar" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="32" fill="#90ccff"/>
+          <circle cx="32" cy="25" r="12" fill="#60b5f5"/>
+          <path
+            d="M9 64v-6c0-12 10-20 23-20s23 8 23 20v6Z"
+            fill="#60b5f5"
+          />
+        </svg>
+      </span>
+
+      <div class="scene02-message-copy">
+        <p class="scene02-message-sender">친구</p>
+        <p class="scene02-message-text">지금 뭐 하고 있어?</p>
+        <p class="scene02-message-subtext">
+          잠깐 얘기할 게 있는데!
+        </p>
+      </div>
+
+      <span class="scene02-message-time">지금</span>
+    </div>
+
+    <div class="scene02-message-bottom" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+<button
+  type="button"
+  class="scene02-message-return"
+  id="scene02-message-return"
+>
+    <span>읽고 돌아가기</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+</section> 
+<h2 id="scene02-reading-title" tabindex="-1">
+          잠시 글을 읽어보세요.
+        </h2>
+<div id="scene02-reading-area">
+  <div
+    id="scene02-long-reading"
+    tabindex="0"
+    role="region"
+    aria-label="정보와 주의에 관한 글. 아래로 스크롤해 계속 읽을 수 있습니다."
+  >
+    <p class="scene02-reading-guide">
+      아래로 스크롤하며 끝까지 읽어보세요.
+    </p>
+
+    <p>
+      우리는 흔히 정보를 더 많이 접할수록 상황을 더 정확하게
+      이해할 수 있다고 생각한다. 그러나 정보에 접근할 수 있다는
+      사실과, 그 정보를 기존의 맥락 속에 배치하여 이해한다는 것은
+      서로 다른 과정이다. 화면에 나타난 문장을 읽거나 이미지를
+      알아보는 일은 비교적 짧은 시간 안에 이루어질 수 있지만,
+      그것이 왜 지금 필요한지 판단하고 앞서 접한 내용과의 관계를
+      정리하는 데에는 그보다 긴 시간이 필요하다. 따라서 정보가
+      빠르게 도착하는 환경에서는 접한 내용의 양이 늘어나는 것과
+      별개로, 각각의 내용을 충분히 이해했다고 느끼기는 어려울 수 있다.
+    </p>
+
+    <p>
+      여기서 생각해볼 것은 정보의 개수만이 아니라, 서로 다른
+      정보 사이를 이동할 때마다 우리가 새롭게 확인해야 하는
+      조건들이다. 예를 들어 하나의 글을 읽던 중 메시지 알림을
+      확인하는 상황을 떠올려보자. 사용자는 단지 새로운 문장
+      하나를 추가로 읽는 것이 아니다. 누가 보냈는지, 지금 답해야
+      하는지, 대화가 어디에서 이어지고 있는지, 읽던 글보다 먼저
+      처리할 필요가 있는지를 짧은 순간 안에 가늠하게 된다.
+      겉으로는 한 번의 클릭이지만, 그 클릭 안에는 여러 판단이
+      겹쳐 있을 수 있다.
+    </p>
+
+    <p>
+      그렇다고 모든 화면 전환을 불필요한 방해라고 부를 수는
+      없다. 작업을 계속하기 위해 다른 사람이 보낸 자료를
+      확인해야 할 수도 있고, 현재 읽는 내용을 이해하려면
+      모르는 표현을 검색해야 할 수도 있다. 문제는 이동 자체의
+      존재보다 그 이동이 처음의 목적과 어떤 관계를 맺고 있는지,
+      그리고 확인을 마친 뒤 어디로 돌아갈 것인지가 얼마나
+      분명한가에 있다. 같은 메시지 확인이라도 어떤 경우에는
+      작업의 일부가 되고, 다른 경우에는 전혀 다른 활동으로
+      이어지는 출발점이 된다.
+    </p>
+
+    <p>
+      이 차이는 이동하는 순간에는 뚜렷하게 드러나지 않을 수
+      있다. 처음에는 필요한 자료를 찾기 위해 연 화면이었지만,
+      그 안에서 눈에 들어온 추천 항목을 누르고, 다시 관련된
+      다른 내용을 살펴보다 보면 처음 찾던 자료와 현재 보고
+      있는 화면 사이의 관계가 느슨해지기도 한다. 각각의 선택에는
+      나름의 이유가 있었으므로 어느 한 번의 클릭을 잘못된
+      결정이라고 단정하기는 어렵다. 다만 작은 선택들이 이어진
+      결과가 처음 의도했던 방향과는 달라질 수 있다는 점은
+      별도로 살펴볼 필요가 있다.
+    </p>
+
+    <p>
+      읽던 글로 돌아오는 일 역시 이전 화면을 다시 띄우는 것만으로
+      완전히 끝나지는 않는다. 화면은 같은 위치에 남아 있어도,
+      사용자는 어느 문장까지 읽었는지, 앞 문단이 어떤 문제를
+      제기했는지, 다음 문장이 무엇을 설명하려는지를 다시
+      살펴볼 수 있다. 특히 앞부분의 조건을 기억해야 뒤의
+      설명을 이해할 수 있는 글에서는, 마지막으로 본 단어보다
+      그 단어가 놓여 있던 논리적 관계를 되찾는 일이 더 중요하다.
+      돌아왔다는 사실과 곧바로 이어갈 수 있다는 사실은
+      반드시 같은 뜻이 아닌 것이다.
+    </p>
+
+    <p>
+      여기까지의 내용을 정리하면 서로 구분해야 할 세 가지가
+      있다. 첫째는 화면에 정보가 도착한 일이고, 둘째는 그
+      정보를 보기 위해 다른 화면을 연 일이며, 셋째는 그 내용을
+      이해하거나 판단하는 동안 주의가 머문 일이다. 이 세 가지는
+      함께 일어날 수 있지만 항상 일치하지는 않는다. 알림을
+      열지 않았더라도 잠시 신경이 쓰일 수 있고, 화면을 옮겼더라도
+      원래 작업에 필요한 확인을 하고 있을 수 있다. 따라서
+      화면 이동 횟수 하나만으로 그 사람이 얼마나 집중했는지
+      설명하기는 어렵다.
+    </p>
+
+    <p>
+      그럼에도 자신의 이동 경로를 돌아보는 일에는 의미가 있다.
+      무엇이 도착했는지뿐 아니라 어떤 순간에 확인하기로
+      했는지, 확인한 뒤 무엇을 이어서 했는지, 그리고 처음의
+      목적이 그 과정에서 유지되었는지를 구체적으로 살펴볼
+      수 있기 때문이다. 이때 필요한 질문은 정보를 얼마나
+      많이 보았느냐에만 머물지 않는다. 지금 보고 있는 것이
+      무엇을 위한 것인지, 이 확인이 끝나면 어디로 돌아갈
+      것인지, 더 살펴보는 대신 여기서 멈출 수도 있는지를
+      함께 묻는 것이다.
+    </p>
+
+    <p>
+      결국 정보가 많은 하루를 이해하려면, 들어온 자극의 총량과
+      그 사이에서 이루어진 선택을 함께 생각해야 한다. 모든
+      알림을 없애거나 모든 이동을 줄이는 것만이 유일한 답은
+      아니다. 필요한 정보를 확인하면서도 처음의 목적을
+      다시 떠올릴 수 있는지, 다른 활동으로 이어졌다면 그
+      변화를 스스로 알아차릴 수 있는지가 중요하다. 지금 이
+      글을 읽는 동안에도 새로운 정보는 도착할 수 있다.
+      그 정보를 확인할지, 읽기를 이어갈지, 확인한 뒤 다시
+      돌아올지는 서로 다른 선택으로 남아 있다.
+    </p>
+
+    <p class="scene02-reading-end">
+      글의 끝입니다.
+    </p>
+  </div>
+</div>
+        <div class="scene02-reading-footer">
+          <span>READING IN PROCESS</span>
+        </div>
+      </article>
+
+      <!-- 오른쪽: 주의 추적 패널 -->
+      <aside
+        class="scene02-tracker"
+        aria-labelledby="scene02-tracker-title"
+      >
+        <div>
+          <p class="scene02-tracker-label">
+            ATTENTION TRACKER / 01
+          </p>
+
+          <h2 id="scene02-tracker-title">
+            읽는 동안 무엇이 일어날까요?
+          </h2>
+
+          <p class="scene02-tracker-description">
+            잠시 글에 집중해보세요. 화면에 변화가 나타날 수 있습니다.
+          </p>
+        </div>
+<!-- 메시지를 확인하는 동안 표시 -->
+<div
+  class="scene02-current-focus"
+  id="scene02-current-focus"
+  hidden
+>
+  <p>CURRENT FOCUS</p>
+<div class="scene02-focus-item">
+  <span class="scene02-chat-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path
+        d="M18.5 11.5a6.5 6.5 0 0 1-6.5 6.5H6l-3 2v-6a6.5 6.5 0 1 1 15.5-2.5Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+        transform="translate(2 -1) scale(.85)"
+      />
+    </svg>
+  </span>
+
+  <span>MESSAGE</span>
+</div>
+</div>
+<!-- STATE 04: 주의 이동 기록 -->
+<div
+  class="scene02-attention-history"
+  id="scene02-attention-history"
+  hidden
+>
+  <ol class="scene02-history-list" aria-label="주의 이동 순서">
+    <li class="scene02-history-reading">01 / READING</li>
+    <li class="scene02-history-message">02 / MESSAGE</li>
+    <li class="scene02-history-reading">03 / READING</li>
+  </ol>
+
+  <p class="scene02-history-note">
+    알림 하나로, 우리의 주의는 한 번 이동했습니다.
+  </p>
+</div>
+        <div class="scene02-tracker-status">
+          <span>STATUS</span>
+          <span id="scene02-status">WAITING...</span>
+        </div>
+      </aside>
+    </div>
+<button
+  type="button"
+  class="scene02-next-button"
+  id="scene02-next-button"
+>
+  다음 장면으로 <span aria-hidden="true">↗</span>
+</button>
+    <!-- 기존 SCENE 2 CSS에 따라 40%로 표시 -->
+    <div
+      class="scene02-progress"
+      role="progressbar"
+      aria-label="전체 장면 진행"
+      aria-valuemin="0"
+      aria-valuemax="5"
+      aria-valuenow="2"
+    >
+      <span></span>
+    </div>
+  </section>
+<!-- SCENE 03-A: 초기 화면 -->
+<section
+  id="scene-03-a"
+  data-state="initial"
+  aria-labelledby="scene03a-title"
+  hidden
+>
+  <button
+    type="button"
+    class="scene03a-back"
+    id="scene03a-back"
+  >
+    ← 이전
+  </button>
+
+  <div class="scene03a-intro">
+    <p class="scene03a-eyebrow">
+      03-A / SHORT-FORM CONTENT
+    </p>
+
+    <h1 id="scene03a-title" tabindex="-1">
+      다음, 또 다음.
+    </h1>
+
+    <p class="scene03a-description">
+      짧은 영상들을 넘겨보세요. 어떤 장면이 기억에 남을까요?
+    </p>
+  </div>
+
+  <div class="scene03a-layout">
+    <!-- 왼쪽: 시청 완료 기록 -->
+    <aside class="scene03a-history" aria-label="시청 기록">
+      <div class="scene03a-history-header">
+        <span>WATCH HISTORY</span>
+        <span id="scene03a-history-count">00 / 05</span>
+      </div>
+
+      <ol class="scene03a-history-list">
+        <li data-content-index="0">01 EMPTY</li>
+        <li data-content-index="1">02 EMPTY</li>
+        <li data-content-index="2">03 EMPTY</li>
+        <li data-content-index="3">04 EMPTY</li>
+        <li data-content-index="4">05 EMPTY</li>
+      </ol>
+    </aside>
+
+   <!-- 가운데: 현재 콘텐츠 -->
+<div
+  class="scene03a-phone"
+  id="scene03a-phone"
+  tabindex="0"
+  role="group"
+  aria-label="콘텐츠 카드"
+  aria-describedby="scene03a-content-hint"
+>
+  <div
+    class="scene03a-screen"
+    id="scene03a-screen"
+    data-content-index="0"
+  >
+    <p
+      class="scene03a-content-number"
+      id="scene03a-content-number"
+      aria-live="polite"
+    >
+      CONTENT 01 / 05
+    </p>
+
+    <!-- 원형 아이콘 대신 영상을 표시할 영역 -->
+    <div class="scene03a-media">
+      <div
+        class="scene03a-video-host"
+        id="scene03a-video-host"
+      ></div>
+<button
+  type="button"
+  id="scene03a-play-button"
+  hidden
+  disabled
+>
+  영상 재생 ▶
+</button>
+      <p
+        class="scene03a-video-note"
+        id="scene03a-video-note"
+        role="status"
+      >
+        영상 준비 중입니다.
+      </p>
+
+      <a
+  class="scene03a-video-link"
+  id="scene03a-video-link"
+  href="https://www.youtube.com/watch?v=w0ffwDYo00Q"
+  target="_blank"
+  rel="noopener noreferrer"
+  hidden
+>
+  재생이 안 되나요? 유튜브에서 열기 ↗
+</a>
+    </div>
+
+    <div class="scene03a-content-footer">
+      <h2 id="scene03a-content-title">첫 번째 영상</h2>
+
+      <button
+        type="button"
+        class="scene03a-next-content"
+        id="scene03a-content-hint"
+      >
+        다음 콘텐츠 ↓
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STATE 04: 기억 질문 -->
+<section
+  id="scene03a-memory"
+  aria-labelledby="scene03a-memory-title"
+  hidden
+>
+  <p class="scene03a-memory-label">MEMORY CHECK / 01</p>
+
+  <h2 id="scene03a-memory-title" tabindex="-1">
+    세 번째로 본 콘텐츠는 무엇이었나요?
+  </h2>
+
+  <p id="scene03a-memory-description">
+    기억나는 항목을 하나 선택해보세요.
+  </p>
+
+  <fieldset
+    class="scene03a-memory-options"
+    aria-labelledby="scene03a-memory-title"
+    aria-describedby="scene03a-memory-description"
+  >
+    <label class="scene03a-memory-option">
+      <input
+        type="radio"
+        name="scene03a-memory-answer"
+        value="cat"
+      >
+      <span>A. 고양이</span>
+    </label>
+
+    <label class="scene03a-memory-option">
+      <input
+        type="radio"
+        name="scene03a-memory-answer"
+        value="travel"
+      >
+      <span>B. 여행</span>
+    </label>
+
+    <label class="scene03a-memory-option">
+      <input
+        type="radio"
+        name="scene03a-memory-answer"
+        value="exercise"
+      >
+      <span>C. 운동</span>
+    </label>
+
+    <label class="scene03a-memory-option">
+      <input
+        type="radio"
+        name="scene03a-memory-answer"
+        value="music"
+      >
+      <span>D. 음악</span>
+    </label>
+  </fieldset>
+
+  <button
+    type="button"
+    id="scene03a-memory-submit"
+    disabled
+  >
+    결과 확인하기 →
+  </button>
+</section>
+
+<!-- STATE 05: 결과 패널과 다음 장면 안내 -->
+<div id="scene03a-result-area" hidden>
+  <section
+    class="scene03a-result-panel"
+    aria-labelledby="scene03a-result-title"
+  >
+    <p class="scene03a-result-label">RESULT REVEAL</p>
+
+    <h2 id="scene03a-result-title" tabindex="-1"></h2>
+
+    <div class="scene03a-result-card">
+      <span id="scene03a-result-icon" aria-hidden="true"></span>
+
+      <div>
+        <p id="scene03a-result-content-label"></p>
+        <h3 id="scene03a-result-content-title"></h3>
+      </div>
+    </div>
+
+    <div class="scene03a-result-explanation">
+      <h3>빠르게 지나간 정보는 얼마나 기억에 남았나요?</h3>
+      <p>
+        방금 본 다섯 개의 콘텐츠 중 세 번째 장면을 떠올려보았습니다.
+        이 체험의 정답 여부만으로 개인의 주의력이나 기억력을
+        판단할 수는 없습니다.
+      </p>
+    </div>
+  </section>
+
+<div class="scene03a-result-footer">
+  <button
+    type="button"
+    id="scene03a-result-next"
+  >
+    <span>다음 장면으로</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+</div>
+</div>
+
+<!-- 오른쪽: 현재 표시 번호 -->
+    <aside class="scene03a-summary">
+      <p class="scene03a-summary-label">CONTENTS VIEWED</p>
+      <p class="scene03a-current-number" id="scene03a-current-number">
+        01
+      </p>
+
+      <div class="scene03a-summary-bottom">
+        <h2 id="scene03a-summary-title">KEEP SCROLLING!</h2>
+        <p id="scene03a-summary-description">
+          새로운 콘텐츠가 기다리고 있습니다.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <div
+    class="scene03a-progress"
+    role="progressbar"
+    aria-label="전체 장면 진행"
+    aria-valuemin="0"
+    aria-valuemax="5"
+    aria-valuenow="3"
+  >
+    <span></span>
+  </div>
+</section>
+<!-- SCENE 03-B: 초기 화면 -->
+<section
+  id="scene-03-b"
+  data-state="initial"
+  aria-labelledby="scene03b-title"
+  hidden
+>
+  <button
+    type="button"
+    id="scene03b-back"
+    class="scene03b-back"
+  >
+    ← 이전
+  </button>
+
+  <div class="scene03b-intro">
+    <p class="scene03b-eyebrow">
+      03-B / HABITUAL CHECKING
+    </p>
+
+    <h1 id="scene03b-title" tabindex="-1">
+      잠깐 확인하려고 했는데.
+    </h1>
+
+    <p class="scene03b-description">
+      친구의 메시지를 확인해보세요. 다른 앱들도 눈에 들어옵니다.
+    </p>
+  </div>
+
+  <div class="scene03b-layout">
+    <!-- 왼쪽: 원래 목적 -->
+    <aside
+      class="scene03b-purpose"
+      aria-labelledby="scene03b-purpose-title"
+    >
+      <p class="scene03b-panel-label">YOUR ORIGINAL PURPOSE</p>
+
+      <div class="scene03b-purpose-copy">
+        <h2 id="scene03b-purpose-title">
+          친구의 메시지 확인하기
+        </h2>
+
+        <p>친구에게 온 메시지를 확인해보세요.</p>
+      </div>
+
+      <button
+        type="button"
+        id="scene03b-start"
+        class="scene03b-start"
+        aria-disabled="true"
+        title="메시지 확인 기능은 다음 단계에서 연결합니다."
+      >
+        <span>START CHECKING</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </aside>
+
+    <!-- 가운데: 가장 크게 배치할 체험 화면 -->
+    <div class="scene03b-phone" id="scene03b-phone">
+      <section
+        class="scene03b-screen"
+        id="scene03b-screen"
+        aria-label="스마트폰 홈 화면"
+      >
+        <p class="scene03b-phone-label" id="scene03b-phone-label">
+          YOUR PHONE / HOME
+        </p>
+        <button
+  type="button"
+  id="scene03b-common-home"
+  hidden
+>
+  ← 앱 홈으로
+</button>
+
+        <div class="scene03b-app-grid" id="scene03b-app-grid">
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="message"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">💬</span>
+            <span>MESSAGE</span>
+          </button>
+
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="video"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">▶️</span>
+            <span>VIDEO</span>
+          </button>
+
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="social"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">📸</span>
+            <span>SOCIAL</span>
+          </button>
+
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="shop"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">🛍️</span>
+            <span>SHOP</span>
+          </button>
+
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="music"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">🎵</span>
+            <span>MUSIC</span>
+          </button>
+
+          <button
+            type="button"
+            class="scene03b-app"
+            data-app="web"
+            disabled
+          >
+            <span class="scene03b-app-icon" aria-hidden="true">🌐</span>
+            <span>WEB</span>
+          </button>
+        </div>
+        <!-- STATE 02: 메시지 화면 -->
+<section
+  id="scene03b-message"
+  aria-labelledby="scene03b-message-title"
+  hidden
+>
+  <div class="scene03b-chat-header">
+    <span class="scene03b-avatar" aria-hidden="true">👤</span>
+
+    <h2 id="scene03b-message-title" tabindex="-1">
+      친구
+    </h2>
+
+    <span class="scene03b-message-time">지금</span>
+  </div>
+
+  <div class="scene03b-chat-body">
+    <div class="scene03b-chat-bubble">
+      <p class="scene03b-chat-text">야 이거 봤어??</p>
+      <p class="scene03b-chat-subtext">너도 좋아할 것 같아서 보내!</p>
+
+      <div class="scene03b-shared-card">
+        <p>지금 SNS에서 난리난 맛집 TOP 5</p>
+        <span>친구가 공유한 콘텐츠</span>
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="scene03b-message-home"
+    aria-disabled="true"
+    title="홈으로 돌아가기 기능은 다음 단계에서 연결합니다."
+  >
+    홈으로 돌아가기 ↗
+  </button>
+</section>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 앱 사용 현황 -->
+    <aside
+      class="scene03b-activity"
+      aria-label="앱 사용 현황"
+    >
+      <p class="scene03b-panel-label">APP ACTIVITY</p>
+
+      <p
+        class="scene03b-activity-count"
+        id="scene03b-app-count"
+        aria-label="열어 본 앱 0개"
+      >
+        00
+      </p>
+
+      <p class="scene03b-small-label">APPS OPENED</p>
+
+      <div class="scene03b-goal">
+        <p class="scene03b-small-label">CURRENT GOAL</p>
+        <h2 id="scene03b-current-goal">CHECK MESSAGE</h2>
+      </div>
+      <div id="scene03b-activity-log" hidden>
+  <p class="scene03b-small-label">ACTIVITY LOG</p>
+  <p class="scene03b-log-entry">01 / MESSAGE</p>
+</div>
+    </aside>
+  </div>
+
+  <div
+    class="scene03b-progress"
+    role="progressbar"
+    aria-label="전체 장면 진행"
+    aria-valuemin="0"
+    aria-valuemax="5"
+    aria-valuenow="3"
+  >
+    <span></span>
+  </div>
+</section>
+<!-- SCENE 03-C: 초기 화면 -->
+<section
+  id="scene-03-c"
+  data-state="initial"
+  aria-labelledby="scene03c-title"
+  hidden
+>
+  <button
+    type="button"
+    id="scene03c-back"
+    class="scene03c-back"
+  >
+    ← 이전
+  </button>
+
+  <div class="scene03c-intro">
+    <p class="scene03c-eyebrow">
+      03-C / SELF-REGULATION
+    </p>
+
+    <h1 id="scene03c-title" tabindex="-1">
+      이제 그만 볼까요?
+    </h1>
+
+    <p id="scene03c-description" class="scene03c-description">
+      다음 콘텐츠가 기다리고 있습니다.
+      계속 볼지, 여기서 멈출지 선택해보세요.
+    </p>
+  </div>
+
+  <div class="scene03c-layout">
+    <!-- 콘텐츠 화면 -->
+    <section
+      class="scene03c-content"
+      aria-labelledby="scene03c-content-title"
+    >
+      <div class="scene03c-content-header">
+        <p id="scene03c-content-label">NEXT CONTENT / READY</p>
+        <span>AUTO-PLAY OFF</span>
+      </div>
+
+      <div id="scene03c-media" class="scene03c-media">
+        <div class="scene03c-ready-icon" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
+
+      <h2 id="scene03c-content-title">
+        다음 영상이 준비되었습니다.
+      </h2>
+
+      <div class="scene03c-content-footer">
+        <p id="scene03c-content-description">계속 시청하시겠어요?</p>
+        <p id="scene03c-viewed">VIEWED 00</p>
+      </div>
+    </section>
+
+    <!-- 선택 화면 -->
+    <aside class="scene03c-choice" aria-labelledby="scene03c-choice-title">
+      <p class="scene03c-choice-label">YOUR CHOICE</p>
+
+      <h2 id="scene03c-choice-title">어떻게 하시겠어요?</h2>
+
+      <div class="scene03c-choice-buttons">
+        <button
+          type="button"
+          id="scene03c-next-content"
+          disabled
+        >
+          <span>다음 콘텐츠 보기</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <button
+          type="button"
+          id="scene03c-stop"
+          disabled
+        >
+          <span>여기서 그만 보기</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <p id="scene03c-status">THE CHOICE IS YOURS</p>
+    </aside>
+  </div>
+<!-- SCENE 3-C: STATE 05 결과 -->
+<section
+  id="scene03c-result"
+  aria-labelledby="scene03c-result-title"
+  hidden
+>
+  <p class="scene03c-result-label">YOUR CHOICE / REFLECTION</p>
+
+  <h2 id="scene03c-result-title" tabindex="-1">
+    여기서 멈추기로 했습니다.
+  </h2>
+
+  <p id="scene03c-result-description"></p>
+
+  <dl class="scene03c-result-numbers">
+    <div>
+      <dt>열어본 콘텐츠</dt>
+      <dd>
+        <span id="scene03c-result-opened">00</span>
+        <small>개</small>
+      </dd>
+    </div>
+
+    <div>
+      <dt>다음 콘텐츠를 선택한 횟수</dt>
+      <dd>
+        <span id="scene03c-result-next-count">00</span>
+        <small>회</small>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="scene03c-result-reflection">
+    <h3>다음 콘텐츠는 계속 기다리고 있었습니다.</h3>
+    <p>
+      더 볼 수도 있었고, 여기서 멈출 수도 있었습니다.
+      이번에는 어떤 순간에 그만 보기로 했나요?
+    </p>
+  </div>
+
+  <p class="scene03c-result-note">
+    콘텐츠를 열어본 횟수입니다.
+    실제 재생 시간이나 시청 완료 여부를 뜻하지 않으며,
+    주의력이나 자기 조절 능력을 평가하는 결과가 아닙니다.
+  </p>
+</section>
+
+<div id="scene03c-result-footer" hidden>
+  <button type="button" id="scene03c-continue">
+    다음 장면으로 ↗
+  </button>
+</div>
+  <div
+    class="scene03c-progress"
+    role="progressbar"
+    aria-label="전체 장면 진행"
+    aria-valuemin="0"
+    aria-valuemax="5"
+    aria-valuenow="3"
+  >
+    <span></span>
+  </div>
+</section>
+<!-- SCENE 4: 주의 이동 경로 -->
+<!-- SCENE 4: 중단된 작업으로 돌아오기 -->
+<section
+  id="scene-04"
+  data-state="initial"
+  aria-labelledby="scene04-title"
+  hidden
+>
+  <button type="button" id="scene04-back" class="scene04-back">
+    ← 이전
+  </button>
+
+  <p class="scene04-eyebrow">04 / ATTENTION SWITCHING</p>
+
+  <h1 id="scene04-title" tabindex="-1">
+    어디까지 하고 있었죠?
+  </h1>
+
+  <p class="scene04-description">
+    작업 메모를 옮겨 적어보세요. 작성 중 화면에 변화가 나타날 수 있습니다.
+  </p>
+
+  <div class="scene04-layout">
+    <section class="scene04-workspace">
+      <p class="scene04-section-label">YOUR WORKSPACE</p>
+
+      <!-- 실제 작성 공간 -->
+      <div id="scene04-task">
+        <h2 id="scene04-task-title" tabindex="-1">작성 중인 메모</h2>
+
+        <p class="scene04-instruction">
+          아래 문장을 입력란에 그대로 옮겨 적어보세요.
+        </p>
+
+        <blockquote id="scene04-reference">
+          금요일 오후 3시까지 전시 안내문 초안을 정리한다.
+          제목과 소개 문구를 먼저 확인한 뒤, 작품 사진 6장의 순서를 맞춘다.
+          수정한 파일은 PDF로 저장하고, 파일 이름 끝에 날짜와 버전 번호를 적는다.
+          인쇄 수량은 35부이며, 최종 확인을 받기 전에는 인쇄를 요청하지 않는다.
+        </blockquote>
+
+        <label for="scene04-input">메모 입력</label>
+
+        <textarea
+          id="scene04-input"
+          rows="4"
+          placeholder="여기에 문장을 입력해주세요."
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+
+        <p id="scene04-input-status" aria-live="polite">
+          입력을 시작해보세요.
+        </p>
+
+        <button type="button" id="scene04-complete">
+          작성 완료 →
+        </button>
+      </div>
+
+      <!-- 작업 위에 나타나는 작은 알림 -->
+      <aside
+        id="scene04-notification"
+        aria-label="친구에게 온 새 메시지"
+        hidden
+      >
+        <p class="scene04-notice-label" role="status">
+          새 메시지가 도착했습니다.
+        </p>
+
+        <button type="button" id="scene04-open-message">
+          <span class="scene04-notice-sender">💬 친구 · 지금</span>
+          <span>지금 잠깐 볼 수 있어?</span>
+          <strong>메시지 확인하기 →</strong>
+        </button>
+
+        <button type="button" id="scene04-ignore-message">
+          계속 작성하기
+        </button>
+      </aside>
+
+      <!-- 알림을 눌렀을 때 열리는 대화 -->
+      <div id="scene04-message" hidden>
+        <p class="scene04-section-label">MESSAGE / 친구</p>
+
+        <h2 id="scene04-message-title" tabindex="-1">
+          친구에게 메시지가 왔어요.
+        </h2>
+
+        <div class="scene04-message-bubble">
+          <p>지금 잠깐 볼 수 있어?</p>
+          <p>끝나면 같이 저녁 먹을래? 🍚</p>
+        </div>
+
+        <button type="button" id="scene04-return">
+          메모로 돌아가기 →
+        </button>
+      </div>
+
+      <!-- 실제 선택 경로를 보여주는 결과 -->
+      <div id="scene04-result" hidden>
+        <p class="scene04-section-label">YOUR ATTENTION FLOW</p>
+
+        <h2 id="scene04-result-title" tabindex="-1"></h2>
+
+        <p id="scene04-result-description"></p>
+
+        <p class="scene04-result-note">
+          이 체험은 주의력이나 기억력을 평가하는 검사가 아닙니다.
+        </p>
+                <button type="button" id="scene04-to-scene05">
+          나의 하루로 돌아보기 ↗
+        </button>
+      </div>
+
+      <!-- 실제 행동에 따라 누적되는 경로 -->
+      <div class="scene04-path-area">
+        <p class="scene04-section-label">ATTENTION FLOW / LIVE · 누적 이동</p>
+
+        <svg
+          id="scene04-flow-svg"
+          viewBox="0 0 700 100"
+          role="img"
+          aria-labelledby="scene04-svg-title"
+        >
+          <title id="scene04-svg-title">현재 작업에 집중하고 있습니다.</title>
+          <g id="scene04-path"></g>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="scene04-summary">
+      <h2 id="scene04-count-label">SWITCH COUNT</h2>
+
+      <p id="scene04-switch-count">00</p>
+
+      <div class="scene04-current">
+        <p class="scene04-current-label">CURRENT STATE</p>
+        <p id="scene04-current-state" aria-live="polite">
+          FOCUSING ON TASK
+        </p>
+      </div>
+
+      <p id="scene04-side-description">
+        왼쪽에서 메모 작성을 시작해보세요.
+      </p>
+
+      <button type="button" id="scene04-finish">
+        체험 마치기 →
+      </button>
+
+      <p class="scene04-summary-note">
+        작성을 끝내기 전에도 체험을 마칠 수 있습니다.
+      </p>
+    </aside>
+  </div>
+
+  <div
+    class="scene04-progress"
+    role="progressbar"
+    aria-label="전체 장면 진행"
+    aria-valuemin="0"
+    aria-valuemax="5"
+    aria-valuenow="4"
+  >
+    <span></span>
+  </div>
+</section>
+<!-- SCENE 5: 나의 주의 지도 -->
+<!-- SCENE 5: 일상의 한 순간 돌아보기 -->
+<section
+  id="scene-05"
+  data-state="editing"
+  aria-labelledby="scene05-title"
+  hidden
+>
+  <button type="button" id="scene05-back" class="scene05-back">
+    ← 이전
+  </button>
+
+  <p class="scene05-eyebrow">05 / BACK TO YOUR DAY</p>
+
+  <h1 id="scene05-title" tabindex="-1">
+    다시 바라보는 평범한 하루
+  </h1>
+
+  <p class="scene05-intro">
+    오늘, 잠깐 확인하려고 화면을 켰던 순간을 떠올려보세요.
+    처음 목적과 그다음 이어진 일들을 하나의 장면으로 만들어봅니다.
+  </p>
+
+  <div class="scene05-layout">
+    <section id="scene05-editor" class="scene05-editor">
+      <div class="scene05-step">
+        <p class="scene05-step-label">01 / 처음 목적</p>
+
+        <label for="scene05-purpose">
+          처음 무엇을 하려고 화면을 켰나요?
+        </label>
+
+        <select id="scene05-purpose">
+          <option value="">선택해주세요</option>
+          <option value="연락 확인">연락 확인</option>
+          <option value="정보 검색">정보 검색</option>
+          <option value="영상 보기">영상 보기</option>
+          <option value="쇼핑">쇼핑</option>
+          <option value="특별한 목적 없이">특별한 목적 없이</option>
+          <option value="custom">직접 입력</option>
+        </select>
+
+        <div id="scene05-custom-wrap" hidden>
+          <label for="scene05-custom-purpose">
+            무엇을 하려던 참이었나요?
+          </label>
+
+          <input
+            type="text"
+            id="scene05-custom-purpose"
+            maxlength="80"
+            placeholder="예: 친구에게 약속 장소 보내기"
+          >
+        </div>
+      </div>
+
+      <div class="scene05-step">
+        <p class="scene05-step-label">02 / 이어진 화면</p>
+
+        <h2>어디에서 시작해 어디로 이어졌나요?</h2>
+
+        <p class="scene05-help">
+          처음 연 화면부터 기억나는 순서대로 눌러주세요.
+          같은 항목을 다시 눌러도 됩니다.
+        </p>
+
+        <div id="scene05-apps" class="scene05-apps">
+          <button type="button" data-app="message">💬 메시지</button>
+          <button type="button" data-app="instagram">◎ Instagram</button>
+          <button type="button" data-app="youtube">▶ YouTube</button>
+          <button type="button" data-app="search">⌕ 검색</button>
+          <button type="button" data-app="shopping">🛍 쇼핑</button>
+          <button type="button" data-app="news">▤ 뉴스</button>
+          <button type="button" data-app="mail">✉ 메일</button>
+          <button type="button" data-app="phone">☎ 전화</button>
+          <button type="button" data-app="other">··· 기타</button>
+        </div>
+
+        <div class="scene05-edit-actions">
+          <button type="button" id="scene05-undo" disabled>
+            마지막 선택 취소
+          </button>
+
+          <button type="button" id="scene05-clear" disabled>
+            경로 비우기
+          </button>
+        </div>
+
+        <p id="scene05-route-status" class="scene05-help" aria-live="polite">
+          아직 추가한 화면이 없습니다.
+        </p>
+      </div>
+
+      <fieldset class="scene05-step scene05-ending">
+        <legend>03 / 어떻게 마쳤나요?</legend>
+
+        <label>
+          <input type="radio" name="scene05-ending" value="returned">
+          <span>처음 하려던 일로 돌아옴</span>
+        </label>
+
+        <label>
+          <input type="radio" name="scene05-ending" value="continued">
+          <span>다른 일을 이어감</span>
+        </label>
+
+        <label>
+          <input type="radio" name="scene05-ending" value="closed">
+          <span>화면을 끔</span>
+        </label>
+
+        <label>
+          <input type="radio" name="scene05-ending" value="unsure">
+          <span>잘 기억나지 않음</span>
+        </label>
+      </fieldset>
+
+      <button type="button" id="scene05-create" disabled>
+        나의 한 장면 확인하기 ↗
+      </button>
+
+      <p id="scene05-form-status" class="scene05-help" aria-live="polite">
+        처음 목적, 기억나는 화면, 마무리를 선택해주세요.
+      </p>
+    </section>
+
+    <section class="scene05-preview">
+      <p id="scene05-preview-label">YOUR MOMENT / PREVIEW</p>
+
+      <h2 id="scene05-preview-title" tabindex="-1">
+        그때 무엇을 하려던 참이었나요?
+      </h2>
+
+      <div class="scene05-purpose-card">
+        <p>처음 목적</p>
+        <strong id="scene05-purpose-preview">
+          아직 선택하지 않았습니다.
+        </strong>
+      </div>
+
+      <p class="scene05-small-label">내가 떠올린 경로</p>
+
+      <ol id="scene05-route" class="scene05-route"></ol>
+
+      <p id="scene05-empty">
+        왼쪽에서 기억나는 화면을 순서대로 추가해보세요.
+      </p>
+
+      <div id="scene05-final" hidden>
+        <div class="scene05-ending-card">
+          <p>이 장면의 마무리</p>
+          <strong id="scene05-ending-preview"></strong>
+        </div>
+
+        <h3>처음 하려던 일과, 그다음 이어진 일들.</h3>
+
+        <p id="scene05-reflection"></p>
+
+        <p class="scene05-final-thought">
+          모든 이동이 불필요했던 것은 아닙니다.<br>
+          다음 화면을 열기 전, 무엇을 하려던 참인지
+          잠깐 떠올려보면 어떨까요?
+        </p>
+
+        <div class="scene05-final-actions">
+          <button type="button" id="scene05-edit">
+            내 장면 수정하기
+          </button>
+
+          <button type="button" id="scene05-restart">
+            처음부터 다시 체험하기 ↗
+          </button>
+        </div>
+      </div>
+
+      <p class="scene05-note">
+        기억을 바탕으로 직접 구성한 장면입니다.
+        하루 전체의 사용 기록이나 주의력 측정 결과가 아닙니다.
+      </p>
+    </section>
+  </div>
+
+  <div
+    class="scene05-progress"
+    role="progressbar"
+    aria-label="전체 장면 진행"
+    aria-valuemin="0"
+    aria-valuemax="5"
+    aria-valuenow="5"
+  >
+    <span></span>
+  </div>
+</section>
+<script src="js/script.js"></script>
+</body>
+</html>
