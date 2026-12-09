@@ -7653,3 +7653,32 @@ if (scene03c && toScene03cButton && scene03cBackButton) {
 
   syncVisibility();
 })();
+// SCENE 4: 주의 이동 경로를 오른쪽의 주요 영역으로 옮깁니다.
+(() => {
+  function placeAttentionFlow() {
+    const scene = document.querySelector("#scene-04");
+    if (!scene) return;
+
+    const flow = scene.querySelector(".scene04-path-area");
+    const summary = scene.querySelector(".scene04-summary");
+
+    if (!flow || !summary) return;
+
+    // 기존 요소를 이동하므로 경로나 이벤트가 복제되지 않습니다.
+    if (flow.parentElement !== summary) {
+      summary.prepend(flow);
+    }
+
+    scene.classList.add("scene04-flow-prominent");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      placeAttentionFlow,
+      { once: true }
+    );
+  } else {
+    placeAttentionFlow();
+  }
+})();

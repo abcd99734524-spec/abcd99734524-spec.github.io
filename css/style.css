@@ -7736,3 +7736,1567 @@ select:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
   font-size: 14px;
   font-weight: 700;
 }
+/* =========================
+   전체 화면 맞춤 시작
+   ========================= */
+
+:root {
+  --fit-header: 52px;
+  --fit-gap: clamp(12px, 1.5vw, 24px);
+}
+
+/* 페이지 전체가 아닌 콘텐츠 패널 안에서 스크롤합니다. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.site-header {
+  box-sizing: border-box;
+  height: var(--fit-header);
+  padding: 0 3%;
+}
+
+.site-header .site-logo {
+  font-size: clamp(16px, 1.6vw, 25px);
+}
+
+.site-header .scene-indicator {
+  font-size: 12px;
+}
+
+/* 헤더를 제외한 높이를 현재 장면에 배정합니다. */
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+):not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: calc(100vh - var(--fit-header));
+  height: calc(100dvh - var(--fit-header));
+  min-height: 0;
+  padding: 40px 3% 14px;
+  overflow: hidden;
+}
+
+/* 숨겨진 장면과 콘텐츠는 계속 숨겨 둡니다. */
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+) [hidden],
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+)[hidden] {
+  display: none !important;
+}
+
+/* 이전 버튼의 공간을 줄입니다. */
+#scene-02 #scene02-back-button,
+#scene-03-a #scene03a-back,
+#scene-03-b #scene03b-back,
+#scene-03-c #scene03c-back,
+#scene-04 #scene04-back,
+#scene-05 #scene05-back {
+  top: 8px;
+  left: 3%;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+/* 소개 영역은 내용 높이만 사용합니다. */
+:is(
+  .scene02-intro,
+  .scene03a-intro,
+  .scene03b-intro,
+  .scene03c-intro
+) {
+  flex: 0 0 auto;
+}
+
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+) :is(
+  .eyebrow,
+  .scene02-eyebrow,
+  .scene03a-eyebrow,
+  .scene03b-eyebrow,
+  .scene03c-eyebrow,
+  .scene04-eyebrow,
+  .scene05-eyebrow
+) {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:is(
+  #scene-title,
+  #scene-02-title,
+  #scene03a-title,
+  #scene03b-title,
+  #scene03c-title,
+  #scene04-title,
+  #scene05-title
+) {
+  flex-shrink: 0;
+  margin: 8px 0 0 !important;
+  font-size: clamp(26px, 3vw, 48px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.04em !important;
+}
+
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+) :is(
+  .intro-description,
+  .scene02-description,
+  .scene03a-description,
+  .scene03b-description,
+  .scene03c-description,
+  .scene04-description,
+  .scene05-intro
+) {
+  flex-shrink: 0;
+  margin: 10px 0 0;
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.5;
+}
+
+/* 본문이 남은 높이를 사용합니다. */
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+) :is(
+  .scene-layout,
+  .scene02-layout,
+  .scene03a-layout,
+  .scene03b-layout,
+  .scene03c-layout,
+  .scene04-layout,
+  .scene05-layout
+) {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin-top: 18px;
+  gap: var(--fit-gap);
+  align-items: stretch;
+}
+
+/* 그리드 내부 콘텐츠가 패널 밖으로 밀려나지 않게 합니다. */
+:is(
+  .scene-layout,
+  .scene02-layout,
+  .scene03a-layout,
+  .scene03b-layout,
+  .scene03c-layout,
+  .scene04-layout,
+  .scene05-layout
+) > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 진행 표시줄은 화면 아래에 남겨 둡니다. */
+:is(
+  #scene-01,
+  #scene-02,
+  #scene-03-a,
+  #scene-03-b,
+  #scene-03-c,
+  #scene-04,
+  #scene-05
+) :is(
+  .scene-progress,
+  .scene02-progress,
+  .scene03a-progress,
+  .scene03b-progress,
+  .scene03c-progress,
+  .scene04-progress,
+  .scene05-progress
+) {
+  flex: 0 0 5px;
+  height: 5px;
+  margin-top: 14px;
+}
+
+
+/* SCENE 1: 질문과 통계 결과 */
+
+#scene-01 .scene-layout {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  margin-top: 0;
+}
+
+#scene-01 .question-panel {
+  min-height: 0;
+  overflow: auto;
+}
+
+#scene-01 .intro-description {
+  margin-top: 16px;
+}
+
+#scene-01 .usage-form {
+  margin-top: 24px;
+}
+
+#scene-01 :is(legend, .time-selector > label) {
+  font-size: 15px;
+}
+
+#scene-01 .age-options {
+  gap: 8px;
+}
+
+#scene-01 .age-option {
+  flex: 1;
+  max-width: 95px;
+}
+
+#scene-01 .age-option span {
+  height: 42px;
+  font-size: 16px;
+}
+
+#scene-01 .time-selector {
+  margin-top: 18px;
+}
+
+#scene-01 .select-wrap {
+  width: min(100%, 380px);
+}
+
+#scene-01 select {
+  height: 44px;
+  font-size: 15px;
+}
+
+#scene-01 .result-button {
+  width: min(100%, 240px);
+  height: 46px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+#scene-01 .feedback-panel {
+  height: auto;
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+#scene-01 .panel-label {
+  padding-bottom: 12px;
+  font-size: 13px;
+}
+
+#scene-01 #feedback-value {
+  height: auto;
+  padding: 16px 0;
+  font-size: clamp(60px, 10vh, 130px);
+}
+
+#scene-01 #feedback-title {
+  font-size: 25px;
+}
+
+#scene-01 .panel-description {
+  margin-top: 12px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+#scene-01 .panel-status {
+  margin-top: 16px;
+  padding-top: 14px;
+  font-size: 11px;
+}
+
+#scene-01 .result-card {
+  margin: 14px 0;
+  padding: 18px;
+}
+
+#scene-01 .result-card h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+#scene-01 .result-rate {
+  font-size: 44px;
+}
+
+
+/* SCENE 2: 긴 글만 패널 내부에서 스크롤 */
+
+#scene-02 .scene02-layout {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+
+#scene-02 .scene02-reading {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px;
+}
+
+#scene-02 .scene02-reading-header {
+  flex-shrink: 0;
+  padding-bottom: 12px;
+}
+
+#scene-02 #scene02-reading-title {
+  flex-shrink: 0;
+  margin: 14px 0;
+  font-size: 25px;
+}
+
+#scene-02 #scene02-reading-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#scene-02 #scene02-long-reading {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+
+#scene-02 #scene02-long-reading > p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+#scene-02 .scene02-reading-footer {
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
+#scene-02 .scene02-tracker {
+  min-height: 0;
+  padding: 22px;
+  overflow: auto;
+}
+
+#scene-02 #scene02-multi-tracker h2 {
+  font-size: 24px;
+}
+
+#scene-02 #scene02-tracker-list {
+  gap: 6px;
+}
+
+#scene-02 #scene02-tracker-list li {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+#scene-02 .scene02-tracker-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+#scene-02 #scene02-next-button {
+  flex-shrink: 0;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+
+/* SCENE 3-A: 영상과 다음 버튼을 함께 표시 */
+
+#scene-03-a .scene03a-layout {
+  grid-template-columns:
+    minmax(130px, 0.8fr)
+    minmax(240px, 1.8fr)
+    minmax(150px, 0.8fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#scene-03-a :is(.scene03a-history, .scene03a-summary) {
+  grid-column: auto;
+  min-height: 0;
+  padding: 18px;
+  overflow: auto;
+}
+
+#scene-03-a .scene03a-history-list {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#scene-03-a .scene03a-history-list li {
+  padding: 12px;
+  font-size: 12px;
+}
+
+#scene-03-a .scene03a-phone {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  padding: 8px;
+}
+
+#scene-03-a #scene03a-screen {
+  height: 100%;
+  min-height: 0;
+  padding: 14px;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+#scene-03-a .scene03a-media {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 6px;
+  margin: 0;
+}
+
+#scene-03-a #scene03a-video-host {
+  flex: 1;
+  height: auto;
+  min-height: 200px;
+}
+
+#scene-03-a :is(.scene03a-video-note, .scene03a-video-link) {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 11px;
+}
+
+#scene-03-a .scene03a-content-footer {
+  flex-shrink: 0;
+}
+
+#scene-03-a #scene03a-content-title {
+  font-size: 18px;
+}
+
+#scene-03-a #scene03a-content-hint {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 10px 12px !important;
+  font-size: 16px !important;
+}
+
+#scene-03-a .scene03a-current-number {
+  margin: 16px 0;
+  font-size: clamp(56px, 10vh, 110px);
+}
+
+#scene-03-a .scene03a-summary-bottom h2 {
+  font-size: 23px;
+}
+
+#scene-03-a .scene03a-summary-bottom p {
+  font-size: 14px;
+}
+
+#scene-03-a[data-state="memory-check"] #scene03a-memory {
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+#scene-03-a[data-state="memory-check"] #scene03a-memory-title {
+  margin: 18px 0;
+  font-size: 28px;
+}
+
+#scene-03-a[data-state="memory-result"] #scene03a-result-area {
+  min-height: 0;
+}
+
+#scene-03-a[data-state="memory-result"] .scene03a-result-panel {
+  min-height: 0;
+  padding: 22px;
+  overflow: auto;
+}
+
+#scene-03-a[data-state="memory-result"] .scene03a-result-card {
+  margin-top: 20px;
+  padding: 16px;
+}
+
+#scene-03-a[data-state="memory-result"] .scene03a-result-explanation {
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+#scene-03-a .scene03a-result-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+
+/* SCENE 3-B: 중앙 앱 화면을 가장 크게 유지 */
+
+#scene-03-b .scene03b-layout {
+  grid-template-columns:
+    minmax(140px, 1fr)
+    minmax(300px, 2.4fr)
+    minmax(140px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "purpose phone activity";
+}
+
+#scene-03-b :is(.scene03b-purpose, .scene03b-activity) {
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+}
+
+#scene-03-b .scene03b-phone {
+  min-height: 0;
+  padding: 8px;
+}
+
+#scene-03-b #scene03b-screen {
+  height: 100%;
+  min-height: 0;
+  padding: 16px;
+  overflow: hidden;
+}
+
+#scene-03-b #scene03b-app-grid {
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  padding: 18px 0;
+  margin: 0;
+}
+
+#scene-03-b .scene03b-app {
+  min-height: 0;
+  padding: 12px 6px;
+  gap: 8px;
+}
+
+#scene-03-b .scene03b-app-icon {
+  font-size: clamp(30px, 4vw, 58px);
+}
+
+#scene-03-b #scene03b-app-content {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin-top: 12px;
+  overflow: auto;
+}
+
+#scene-03-b :is(
+  #scene03b-message,
+  #scene03b-recall,
+  #scene03b-purpose-result
+) {
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  overflow: auto;
+}
+
+#scene-03-b .scene03b-activity-count {
+  margin: 16px 0 10px;
+  font-size: clamp(50px, 9vh, 90px);
+}
+
+#scene-03-b .scene03b-goal {
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+#scene-03-b #scene03b-current-goal {
+  font-size: 20px;
+}
+
+#scene-03-b .scene03b-start {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 12px;
+}
+
+
+/* SCENE 3-C: 영상이 남은 높이를 사용 */
+
+#scene-03-c .scene03c-layout {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+
+#scene-03-c .scene03c-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px;
+}
+
+#scene-03-c .scene03c-content-header {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+#scene-03-c #scene03c-media {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin-top: 12px;
+}
+
+#scene-03-c #scene03c-content-title {
+  flex-shrink: 0;
+  margin: 12px 0 0;
+  font-size: 22px;
+}
+
+#scene-03-c .scene03c-content-footer {
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+#scene-03-c #scene03c-content-description {
+  font-size: 12px;
+}
+
+#scene-03-c .scene03c-choice {
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+#scene-03-c #scene03c-choice-title {
+  margin-top: 18px;
+  font-size: 26px;
+}
+
+#scene-03-c .scene03c-choice-buttons button {
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 17px;
+}
+
+#scene-03-c #scene03c-result {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  padding: 24px;
+  overflow: auto;
+}
+
+#scene-03-c #scene03c-result-title {
+  font-size: 30px;
+}
+
+#scene-03-c .scene03c-result-numbers {
+  margin: 20px 0;
+}
+
+#scene-03-c .scene03c-result-numbers > div {
+  padding: 18px;
+}
+
+#scene-03-c .scene03c-result-numbers dd {
+  font-size: 60px;
+}
+
+#scene-03-c .scene03c-result-reflection {
+  padding-top: 18px;
+}
+
+#scene-03-c #scene03c-result-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+
+/* SCENE 4: 경로를 위에 유지하고 작업 영역 높이를 배분 */
+
+#scene-04 .scene04-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+#scene-04 .scene04-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px;
+  overflow: hidden;
+}
+
+#scene-04 .scene04-workspace > .scene04-section-label {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+#scene-04 .scene04-path-area {
+  position: relative;
+  top: auto;
+  flex-shrink: 0;
+  margin: 0 0 12px;
+  padding: 10px 12px 4px;
+  max-height: none;
+  overflow: visible;
+}
+
+#scene-04 .scene04-path-area #scene04-flow-svg {
+  height: 100px;
+}
+
+#scene-04 :is(
+  #scene04-task,
+  #scene04-message,
+  #scene04-proof,
+  #scene04-checklist,
+  #scene04-result
+) {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+}
+
+/* 작성 화면에서는 입력란이 남은 공간을 사용합니다. */
+#scene-04 #scene04-task:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+#scene-04 .scene04-workspace h2 {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+#scene-04 #scene04-reference {
+  flex-shrink: 0;
+  max-height: 100px;
+  margin: 10px 0;
+  padding: 12px;
+  overflow: auto;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#scene-04 .scene04-instruction {
+  flex-shrink: 0;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+#scene-04 #scene04-input {
+  flex: 1;
+  width: 100%;
+  min-height: 80px;
+  height: auto;
+  padding: 12px;
+  resize: none;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+#scene-04 #scene04-input-status {
+  flex-shrink: 0;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+#scene-04 #scene04-task > button {
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+#scene-04 .scene04-summary {
+  min-height: 0;
+  padding: 22px;
+  overflow: auto;
+}
+
+#scene-04 #scene04-switch-count {
+  margin: 18px 0;
+  font-size: clamp(60px, 10vh, 110px);
+}
+
+#scene-04 #scene04-side-description {
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+#scene-04 #scene04-finish {
+  min-height: 44px;
+  padding: 12px 16px;
+}
+
+#scene-04 .scene04-pdf-viewport {
+  max-height: 250px;
+}
+
+
+/* SCENE 5: 선택 목록과 결과를 두 패널 안에 배치 */
+
+#scene-05 .scene05-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+}
+
+#scene-05 .scene05-editor {
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+}
+
+#scene-05 .scene05-preview {
+  min-height: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+#scene-05 .scene05-step {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+}
+
+#scene-05 .scene05-apps button {
+  min-height: 44px;
+  padding: 8px 6px;
+}
+
+#scene-05 #scene05-preview-title {
+  margin-bottom: 18px;
+  font-size: 26px;
+}
+
+#scene-05 .scene05-purpose-card {
+  margin: 16px 0;
+  padding: 16px;
+}
+
+#scene-05 .scene05-route-item {
+  padding: 10px 12px;
+}
+
+#scene-05[data-state="final"] .scene05-preview {
+  height: 100%;
+}
+
+
+/* 작은 화면에서는 보조 영역을 짧게 배치합니다. */
+
+@media (max-width: 800px) {
+  :root {
+    --fit-header: 44px;
+    --fit-gap: 10px;
+  }
+
+  :is(
+    #scene-01,
+    #scene-02,
+    #scene-03-a,
+    #scene-03-b,
+    #scene-03-c,
+    #scene-04,
+    #scene-05
+  ):not([hidden]) {
+    padding: 34px 12px 10px;
+  }
+
+  :is(
+    #scene-title,
+    #scene-02-title,
+    #scene03a-title,
+    #scene03b-title,
+    #scene03c-title,
+    #scene04-title,
+    #scene05-title
+  ) {
+    font-size: 24px !important;
+  }
+
+  #scene-01 .scene-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #scene-03-a .scene03a-layout {
+    grid-template-columns: minmax(80px, 0.7fr) minmax(0, 1.5fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  #scene-03-a .scene03a-summary {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  #scene-03-a .scene03a-current-number {
+    margin: 0;
+    font-size: 30px;
+  }
+
+  #scene-03-a .scene03a-summary-bottom {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  #scene-03-a .scene03a-summary-bottom h2 {
+    font-size: 16px;
+  }
+
+  #scene-03-a .scene03a-summary-bottom p {
+    display: none;
+  }
+
+  #scene-03-b .scene03b-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) 110px;
+    grid-template-areas:
+      "phone phone"
+      "purpose activity";
+  }
+
+  #scene-03-b :is(.scene03b-purpose, .scene03b-activity) {
+    padding: 10px;
+  }
+
+  #scene-03-b .scene03b-activity-count {
+    margin: 6px 0;
+    font-size: 28px;
+  }
+
+  #scene-03-b .scene03b-app-icon {
+    font-size: 30px;
+  }
+
+  #scene-03-c .scene03c-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  #scene-03-c .scene03c-choice {
+    padding: 12px;
+  }
+
+  #scene-03-c .scene03c-choice-label,
+  #scene-03-c #scene03c-choice-title,
+  #scene-03-c #scene03c-status {
+    display: none;
+  }
+
+  #scene-03-c .scene03c-choice-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #scene-03-c .scene03c-choice-buttons button {
+    font-size: 14px;
+  }
+
+  #scene-04 .scene04-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 115px;
+  }
+
+  #scene-04 .scene04-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  #scene-04 #scene04-count-label,
+  #scene-04 #scene04-side-description,
+  #scene-04 .scene04-summary-note {
+    display: none;
+  }
+
+  #scene-04 #scene04-switch-count {
+    margin: 0;
+    font-size: 42px;
+  }
+
+  #scene-04 .scene04-current {
+    padding: 0;
+    border: 0;
+  }
+
+  #scene-04 #scene04-current-state {
+    font-size: 14px;
+  }
+
+  #scene-04 #scene04-finish {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  #scene-05 .scene05-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #scene-05 :is(.scene05-editor, .scene05-preview) {
+    padding: 12px;
+  }
+
+  #scene-05 .scene05-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   전체 화면 맞춤 끝
+   ========================= */
+   /* SCENE 4: 주의 이동 경로를 가장 크게 표시합니다. */
+
+#scene-04.scene04-flow-prominent .scene04-layout {
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+  min-height: 0;
+}
+
+/* 오른쪽은 경로와 요약을 담는 세로 구조입니다. */
+#scene-04.scene04-flow-prominent .scene04-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  overflow: auto;
+}
+
+/* 경로가 오른쪽 패널의 남은 높이를 우선 사용합니다. */
+#scene-04.scene04-flow-prominent .scene04-path-area {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex: 1 0 220px;
+  flex-direction: column;
+  width: 100%;
+  min-height: 220px;
+  max-height: none;
+  margin: 0 0 16px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #141414;
+  color: #f7f7f2;
+}
+
+/* 경로 영역의 제목도 함께 키웁니다. */
+#scene-04.scene04-flow-prominent .scene04-path-area > p {
+  flex: 0 0 auto;
+  margin: 0 0 12px;
+  color: #dfff38;
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.5;
+}
+
+/* 기존 100px 제한을 해제합니다.
+   SVG의 비율을 유지하면서 노드와 연결선을 확대합니다. */
+#scene-04.scene04-flow-prominent
+.scene04-path-area #scene04-flow-svg {
+  display: block;
+  flex: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 170px;
+  max-height: none !important;
+  margin: 0;
+}
+
+/* SVG 내부 글씨도 읽을 수 있도록 키웁니다. */
+#scene-04.scene04-flow-prominent #scene04-flow-svg text {
+  font-size: 17px !important;
+  font-weight: 700;
+}
+
+/* 횟수와 상태는 경로 아래의 간결한 요약으로 표시합니다. */
+#scene-04.scene04-flow-prominent #scene04-count-label {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+#scene-04.scene04-flow-prominent #scene04-switch-count {
+  flex-shrink: 0;
+  margin: 6px 0 10px;
+  font-size: clamp(40px, 6vh, 64px);
+  line-height: 1;
+}
+
+#scene-04.scene04-flow-prominent .scene04-current {
+  flex-shrink: 0;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+#scene-04.scene04-flow-prominent .scene04-current-label {
+  margin: 0 0 5px;
+  font-size: 11px;
+}
+
+#scene-04.scene04-flow-prominent #scene04-current-state {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#scene-04.scene04-flow-prominent #scene04-side-description {
+  flex-shrink: 0;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#scene-04.scene04-flow-prominent #scene04-finish {
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 14px;
+}
+
+#scene-04.scene04-flow-prominent .scene04-summary-note {
+  flex-shrink: 0;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 작은 화면에서도 경로가 작업 영역 옆에 남도록 합니다. */
+@media (max-width: 800px) {
+  #scene-04.scene04-flow-prominent .scene04-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  #scene-04.scene04-flow-prominent .scene04-summary {
+    display: flex;
+    padding: 10px;
+  }
+
+  #scene-04.scene04-flow-prominent .scene04-path-area {
+    flex-basis: 180px;
+    min-height: 180px;
+    padding: 10px;
+  }
+
+  #scene-04.scene04-flow-prominent
+  .scene04-path-area #scene04-flow-svg {
+    min-height: 140px;
+  }
+
+  #scene-04.scene04-flow-prominent #scene04-count-label,
+  #scene-04.scene04-flow-prominent #scene04-side-description {
+    display: block;
+  }
+
+  #scene-04.scene04-flow-prominent #scene04-switch-count {
+    font-size: 38px;
+  }
+}
+/* SCENE 1: 한 화면 안에서 내용을 균형 있게 분배합니다. */
+
+#scene-01 .scene-layout {
+  align-items: stretch;
+}
+
+/* 왼쪽 전체를 위아래로 나누어 배치합니다. */
+#scene-01 .question-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(12px, 2.5vh, 28px) 0;
+}
+
+#scene-01 .intro {
+  flex: 0 0 auto;
+}
+
+#scene-01 #scene-title {
+  margin-top: 18px !important;
+}
+
+#scene-01 .intro-description {
+  max-width: 38em;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+/* 질문 영역이 남은 높이를 활용합니다. */
+#scene-01 .usage-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  margin-top: clamp(28px, 5vh, 56px);
+}
+
+#scene-01 .age-selector,
+#scene-01 .time-selector {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+#scene-01 .age-options {
+  margin-top: 14px;
+}
+
+#scene-01 .time-selector {
+  margin-top: clamp(24px, 4vh, 44px);
+}
+
+#scene-01 .select-wrap {
+  margin-top: 14px;
+}
+
+/* 버튼은 선택 항목과 떨어진 하단에 배치합니다. */
+#scene-01 .result-button {
+  flex-shrink: 0;
+  min-height: 46px;
+  margin-top: auto;
+  transform: translateY(0);
+}
+
+/* 선택 항목과 버튼 사이의 최소 여백입니다. */
+#scene-01 .usage-form::after {
+  content: "";
+  order: -1;
+  display: none;
+}
+
+#scene-01 .time-selector {
+  margin-bottom: 24px;
+}
+
+/* 오른쪽 결과 패널도 세로 공간을 고르게 사용합니다. */
+#scene-01 .feedback-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(24px, 3vh, 40px);
+}
+
+#scene-01 .panel-label {
+  flex-shrink: 0;
+  padding-bottom: 16px;
+}
+
+#scene-01 #feedback-value {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  min-height: 100px;
+  height: auto;
+  padding: 16px 0;
+  font-size: clamp(64px, 12vh, 140px);
+  line-height: 1;
+}
+
+#scene-01 #feedback-title {
+  flex-shrink: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+
+#scene-01 .panel-description {
+  flex-shrink: 0;
+  margin-top: 16px;
+  line-height: 1.7;
+  white-space: normal;
+}
+
+#scene-01 .panel-status {
+  flex-shrink: 0;
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+#scene-01 .result-card {
+  flex-shrink: 0;
+  margin: 20px 0;
+}
+
+/* 높이가 낮은 창에서는 여백을 줄여 버튼 공간을 확보합니다. */
+@media (max-height: 760px) {
+  #scene-01 .question-panel {
+    padding: 6px 0;
+  }
+
+  #scene-01 #scene-title {
+    margin-top: 12px !important;
+  }
+
+  #scene-01 .intro-description {
+    margin-top: 12px;
+  }
+
+  #scene-01 .usage-form {
+    margin-top: 24px;
+  }
+
+  #scene-01 .time-selector {
+    margin-top: 20px;
+    margin-bottom: 18px;
+  }
+
+  #scene-01 .feedback-panel {
+    padding: 22px;
+  }
+
+  #scene-01 #feedback-value {
+    min-height: 70px;
+    font-size: clamp(56px, 10vh, 100px);
+  }
+
+  #scene-01 .panel-status {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}
+/* SCENE 4: 다음 행동을 안내하는 버튼을 강조합니다. */
+#scene-04 .scene04-resource-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#scene-04 .scene04-resource-actions button,
+#scene-04 #scene04-return {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #141414;
+  border-radius: 4px;
+  background: #dfff38;
+  color: #141414;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+#scene-04 .scene04-resource-actions button:hover,
+#scene-04 #scene04-return:hover {
+  background: #edff86;
+}
+
+#scene-04 .scene04-resource-actions button:focus-visible,
+#scene-04 #scene04-return:focus-visible {
+  outline: 3px solid #7055ff;
+  outline-offset: 3px;
+}
+
+#scene-04 .scene04-resource-actions button:active,
+#scene-04 #scene04-return:active {
+  transform: translateY(1px);
+}
+/* SCENE 4: 주의 이동 경로를 가장 크게 표시합니다. */
+
+#scene-04.scene04-flow-prominent .scene04-layout {
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+  min-height: 0;
+}
+
+/* 오른쪽은 경로와 요약을 담는 세로 구조입니다. */
+#scene-04.scene04-flow-prominent .scene04-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  overflow: auto;
+}
+
+/* 경로가 오른쪽 패널의 남은 높이를 우선 사용합니다. */
+#scene-04.scene04-flow-prominent .scene04-path-area {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex: 1 0 220px;
+  flex-direction: column;
+  width: 100%;
+  min-height: 220px;
+  max-height: none;
+  margin: 0 0 16px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #141414;
+  color: #f7f7f2;
+}
+
+/* 경로 영역의 제목도 함께 키웁니다. */
+#scene-04.scene04-flow-prominent .scene04-path-area > p {
+  flex: 0 0 auto;
+  margin: 0 0 12px;
+  color: #dfff38;
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.5;
+}
+
+/* 기존 100px 제한을 해제합니다.
+   SVG의 비율을 유지하면서 노드와 연결선을 확대합니다. */
+#scene-04.scene04-flow-prominent
+.scene04-path-area #scene04-flow-svg {
+  display: block;
+  flex: 1;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 170px;
+  max-height: none !important;
+  margin: 0;
+}
+
+/* SVG 내부 글씨도 읽을 수 있도록 키웁니다. */
+#scene-04.scene04-flow-prominent #scene04-flow-svg text {
+  font-size: 17px !important;
+  font-weight: 700;
+}
+
+/* 횟수와 상태는 경로 아래의 간결한 요약으로 표시합니다. */
+#scene-04.scene04-flow-prominent #scene04-count-label {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+#scene-04.scene04-flow-prominent #scene04-switch-count {
+  flex-shrink: 0;
+  margin: 6px 0 10px;
+  font-size: clamp(40px, 6vh, 64px);
+  line-height: 1;
+}
+
+#scene-04.scene04-flow-prominent .scene04-current {
+  flex-shrink: 0;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+#scene-04.scene04-flow-prominent .scene04-current-label {
+  margin: 0 0 5px;
+  font-size: 11px;
+}
+
+#scene-04.scene04-flow-prominent #scene04-current-state {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#scene-04.scene04-flow-prominent #scene04-side-description {
+  flex-shrink: 0;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#scene-04.scene04-flow-prominent #scene04-finish {
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 14px;
+}
+
+#scene-04.scene04-flow-prominent .scene04-summary-note {
+  flex-shrink: 0;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 작은 화면에서도 경로가 작업 영역 옆에 남도록 합니다. */
+@media (max-width: 800px) {
+  #scene-04.scene04-flow-prominent .scene04-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  #scene-04.scene04-flow-prominent .scene04-summary {
+    display: flex;
+    padding: 10px;
+  }
+
+  #scene-04.scene04-flow-prominent .scene04-path-area {
+    flex-basis: 180px;
+    min-height: 180px;
+    padding: 10px;
+  }
+
+  #scene-04.scene04-flow-prominent
+  .scene04-path-area #scene04-flow-svg {
+    min-height: 140px;
+  }
+
+  #scene-04.scene04-flow-prominent #scene04-count-label,
+  #scene-04.scene04-flow-prominent #scene04-side-description {
+    display: block;
+  }
+
+  #scene-04.scene04-flow-prominent #scene04-switch-count {
+    font-size: 38px;
+  }
+}
